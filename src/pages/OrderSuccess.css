@@ -1,0 +1,176 @@
+
+/* =====================================
+   STWELVE COLLECTION - ORDER SUCCESS
+   BLACK • WHITE • HOLOGRAPHIC PURPLE
+===================================== */
+
+.order-success-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: #08070d;
+    color: #ffffff;
+}
+
+.order-success-content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    padding: 40px 30px;
+    background: #100d18;
+    border: 1px solid #453052;
+    border-radius: 8px;
+    box-shadow: 0 10px 35px rgba(139, 92, 246, 0.08);
+}
+
+/* =====================================
+   SUCCESS ICON
+===================================== */
+
+.order-success-check {
+    width: 65px;
+    height: 65px;
+    border: 2px solid #c58aff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 32px;
+    color: #d49aff;
+    background: rgba(168, 85, 247, 0.12);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+}
+
+/* =====================================
+   BRAND
+===================================== */
+
+.order-success-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #c58aff;
+}
+
+/* =====================================
+   SUCCESS HEADING
+===================================== */
+
+.order-success-content h1 {
+    font-family: "Oswald", sans-serif;
+    font-size: 45px;
+    margin: 12px 0;
+    color: #ffffff;
+}
+
+/* =====================================
+   SUCCESS MESSAGE
+===================================== */
+
+.order-success-content > p:not(.order-success-brand) {
+    color: #b8a9c5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   ORDER NUMBER
+===================================== */
+
+.order-success-number {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #191222;
+    border: 1px solid #49345b;
+    border-radius: 6px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.order-success-number span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c8bfd1;
+}
+
+.order-success-number strong {
+    font-family: "Oswald", sans-serif;
+    font-size: 22px;
+    color: #dfaaff;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   CONTINUE SHOPPING BUTTON
+===================================== */
+
+.order-success-button {
+    display: block;
+    padding: 15px;
+    background: linear-gradient(
+        110deg,
+        #873cff,
+        #bd48ef,
+        #ed69ca
+    );
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.order-success-button:hover {
+    background: linear-gradient(
+        110deg,
+        #6425cb,
+        #9838d1,
+        #cc4ba9
+    );
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(168, 85, 247, 0.2);
+}
+
+/* =====================================
+   MY ORDERS LINK
+===================================== */
+
+.order-success-link {
+    display: block;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #d49aff;
+    transition: color 0.2s ease;
+}
+
+.order-success-link:hover {
+    color: #ff91da;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 550px) {
+    .order-success-page {
+        padding: 35px 15px;
+    }
+
+    .order-success-content {
+        padding: 35px 20px;
+    }
+
+    .order-success-content h1 {
+        font-size: 36px;
+    }
+
+    .order-success-number strong {
+        font-size: 19px;
+    }
+}

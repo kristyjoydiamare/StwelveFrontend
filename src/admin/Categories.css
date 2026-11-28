@@ -1,0 +1,336 @@
+
+/* ============================================
+   STWELVE COLLECTION
+   PREMIUM CATEGORY MANAGEMENT
+   BLACK • PURPLE • PINK • CYAN
+============================================ */
+
+.categories-admin-page {
+    min-height: 100vh;
+    padding: 45px 5%;
+    background: #08070d;
+    color: #ffffff;
+    font-family: inherit;
+}
+
+.categories-admin-page * {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.categories-admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #30243d;
+}
+
+.categories-admin-header p {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #c58aff;
+    margin: 0 0 12px;
+}
+
+.categories-admin-header h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.categories-admin-header span {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #b8a9c5;
+}
+
+/* NOTIFICATION MESSAGE */
+
+.category-admin-message {
+    padding: 15px 18px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    background: #181321;
+    border: 1px solid #453052;
+    border-left: 4px solid #a855f7;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* MAIN CARDS */
+
+.category-admin-card {
+    background: #100d18;
+    border: 1px solid #30243d;
+    border-radius: 13px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.category-admin-card:hover {
+    border-color: #634080;
+    box-shadow: 0 10px 35px rgba(168, 85, 247, 0.08);
+}
+
+.category-admin-card h2 {
+    font-size: 18px;
+    font-weight: 850;
+    letter-spacing: -0.4px;
+    color: #ffffff;
+    margin: 0 0 25px;
+}
+
+/* FORM */
+
+.category-admin-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.category-admin-card form label {
+    margin: 0 0 9px;
+    color: #d8c9e5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+}
+
+.category-admin-card form input,
+.category-admin-card form textarea {
+    width: 100%;
+    padding: 15px 16px;
+    margin-bottom: 22px;
+    background: #181321;
+    border: 1px solid #453052;
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.category-admin-card form input::placeholder,
+.category-admin-card form textarea::placeholder {
+    color: #81718f;
+}
+
+.category-admin-card form input:hover,
+.category-admin-card form textarea:hover {
+    border-color: #8b5cf6;
+}
+
+.category-admin-card form input:focus,
+.category-admin-card form textarea:focus {
+    background: #1d1628;
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.13);
+}
+
+.category-admin-card form textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* FORM ACTIONS */
+
+.category-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 3px;
+}
+
+.category-admin-actions button {
+    min-width: 155px;
+    padding: 14px 22px;
+    background: linear-gradient(110deg, #873cff, #bd48ef, #ed69ca);
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.category-admin-actions button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(168, 85, 247, 0.3);
+}
+
+.category-admin-actions button.category-cancel-btn {
+    background: #181321;
+    color: #c5b5d3;
+    border: 1px solid #453052;
+}
+
+.category-admin-actions button.category-cancel-btn:hover {
+    background: #241a30;
+    color: #ffffff;
+    border-color: #8b5cf6;
+    box-shadow: none;
+}
+
+/* CATEGORY LIST */
+
+.category-admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 21px 22px;
+    background: #181321;
+    border: 1px solid #30243d;
+    border-radius: 9px;
+    transition: all 0.22s ease;
+}
+
+.category-admin-item:hover {
+    border-color: #8b5cf6;
+    background: #1d1628;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(168, 85, 247, 0.09);
+}
+
+.category-admin-item h3 {
+    font-size: 15px;
+    font-weight: 850;
+    letter-spacing: -0.3px;
+    margin: 0 0 7px;
+    color: #ffffff;
+}
+
+.category-admin-item p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b8a9c5;
+}
+
+/* CATEGORY ACTION BUTTONS */
+
+.category-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.category-item-actions button {
+    padding: 10px 17px;
+    border: 1px solid #453052;
+    border-radius: 6px;
+    background: #241a30;
+    color: #d8c9e5;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.category-item-actions button:hover {
+    background: #8b5cf6;
+    color: #ffffff;
+    border-color: #8b5cf6;
+}
+
+.category-item-actions button.category-delete-btn {
+    color: #ff8585;
+    border-color: #71333f;
+    background: #28151f;
+}
+
+.category-item-actions button.category-delete-btn:hover {
+    background: #dc3545;
+    color: #ffffff;
+    border-color: #dc3545;
+}
+
+/* LOADING AND EMPTY TEXT */
+
+.category-admin-card > p {
+    padding: 30px 15px;
+    text-align: center;
+    color: #b8a9c5;
+    font-size: 13px;
+    background: #181321;
+    border: 1px solid #30243d;
+    border-radius: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .categories-admin-page {
+        padding: 30px 20px;
+    }
+
+    .category-admin-card {
+        padding: 23px;
+    }
+
+    .category-admin-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-item-actions {
+        width: 100%;
+    }
+
+    .category-item-actions button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-admin-page {
+        padding: 24px 14px;
+    }
+
+    .categories-admin-header h1 {
+        font-size: 27px;
+    }
+
+    .category-admin-card {
+        padding: 19px;
+        border-radius: 10px;
+    }
+
+    .category-admin-actions {
+        flex-direction: column;
+    }
+
+    .category-admin-actions button {
+        width: 100%;
+    }
+
+    .category-admin-item {
+        padding: 17px;
+    }
+}

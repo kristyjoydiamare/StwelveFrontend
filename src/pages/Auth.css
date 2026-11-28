@@ -1,0 +1,222 @@
+
+/* =====================================
+   STWELVE COLLECTION - AUTHENTICATION
+   BLACK • WHITE • HOLOGRAPHIC PURPLE
+===================================== */
+
+.auth-page {
+    min-height: 100vh;
+    background: #08070d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    color: #ffffff;
+}
+
+/* =====================================
+   AUTH CARD
+===================================== */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: #100d18;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #453052;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(139, 92, 246, 0.12);
+}
+
+/* =====================================
+   LOGO
+===================================== */
+
+.auth-logo {
+    font-family: "Oswald", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.auth-logo:hover {
+    color: #d49aff;
+}
+
+/* =====================================
+   FORM HEADING
+===================================== */
+
+.auth-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #c58aff;
+    margin-bottom: 12px;
+}
+
+.auth-card h1 {
+    font-family: "Oswald", sans-serif;
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.auth-subtitle {
+    font-size: 12px;
+    color: #b8a9c5;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* =====================================
+   FORM LABELS
+===================================== */
+
+.auth-card label {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 13px 0 8px;
+    color: #e9ddf5;
+}
+
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+.auth-card input {
+    width: 100%;
+    padding: 14px;
+    background: #181321;
+    border: 1px solid #49345b;
+    border-radius: 4px;
+    outline: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.auth-card input::placeholder {
+    color: #95899f;
+}
+
+.auth-card input:focus {
+    border-color: #bd70ff;
+    box-shadow: 0 0 0 3px rgba(189, 112, 255, 0.12);
+}
+
+/* =====================================
+   AUTH BUTTON
+===================================== */
+
+.auth-card button {
+    padding: 16px;
+    background: linear-gradient(
+        110deg,
+        #873cff,
+        #bd48ef,
+        #ed69ca
+    );
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    margin-top: 25px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-card button:hover:not(:disabled) {
+    background: linear-gradient(
+        110deg,
+        #6425cb,
+        #9838d1,
+        #cc4ba9
+    );
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(168, 85, 247, 0.2);
+}
+
+.auth-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   ERROR MESSAGE
+===================================== */
+
+.auth-error {
+    padding: 12px;
+    background: #35151f;
+    border: 1px solid #8e354c;
+    border-radius: 4px;
+    color: #ffaaaa;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   REGISTER LINK
+===================================== */
+
+.auth-switch {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 23px;
+    color: #b8a9c5;
+}
+
+.auth-switch a {
+    color: #d49aff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: #ff91da;
+}
+
+/* =====================================
+   BACK TO HOME
+===================================== */
+
+.back-home {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 11px;
+    color: #b8a9c5;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.back-home:hover {
+    color: #d49aff;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 32px;
+    }
+
+    .auth-logo {
+        font-size: 29px;
+    }
+}
