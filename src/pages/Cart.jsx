@@ -1,4 +1,3 @@
-
 import { Link, useNavigate } from "react-router-dom";
 import { getImageUrl } from "../services/api";
 import { useCart } from "../context/CartContext";

@@ -1,18 +1,8 @@
-
-/* =====================================
-   STWELVE COLLECTION - CUSTOMER PROFILE
-   BLACK • WHITE • HOLOGRAPHIC PURPLE
-===================================== */
-
 .profile-page {
     min-height: 100vh;
     background: #08070d;
     color: #ffffff;
 }
-
-/* =====================================
-   PROFILE TOP NAVIGATION
-===================================== */
 
 .profile-top {
     min-height: 82px;
@@ -36,10 +26,6 @@
     color: #c58aff;
 }
 
-/* =====================================
-   LOGOUT BUTTON
-===================================== */
-
 .profile-logout {
     border: 1px solid #765092;
     background: transparent;
@@ -58,19 +44,11 @@
     color: #ffffff;
 }
 
-/* =====================================
-   PROFILE CONTAINER
-===================================== */
-
 .profile-container {
     max-width: 1000px;
     margin: auto;
     padding: 65px 25px;
 }
-
-/* =====================================
-   PROFILE HEADING
-===================================== */
 
 .profile-heading {
     margin-bottom: 35px;
@@ -96,10 +74,6 @@
     color: #b8a9c5;
 }
 
-/* =====================================
-   PROFILE CARD
-===================================== */
-
 .profile-card {
     background: #100d18;
     padding: 35px;
@@ -119,10 +93,6 @@
     margin-top: 8px;
     color: #ffffff;
 }
-
-/* =====================================
-   PROFILE FORM
-===================================== */
 
 .profile-form-grid {
     display: grid;
@@ -163,10 +133,6 @@
     box-shadow: 0 0 0 3px rgba(189, 112, 255, 0.12);
 }
 
-/* =====================================
-   SAVE PROFILE BUTTON
-===================================== */
-
 .profile-save {
     margin-top: 30px;
     padding: 16px 25px;
@@ -192,10 +158,6 @@
     cursor: not-allowed;
 }
 
-/* =====================================
-   SUCCESS AND ERROR MESSAGES
-===================================== */
-
 .profile-success,
 .profile-error {
     padding: 15px;
@@ -216,10 +178,6 @@
     color: #ffaaaa;
 }
 
-/* =====================================
-   BACK LINK
-===================================== */
-
 .profile-back {
     display: inline-block;
     margin-top: 15px;
@@ -235,10 +193,6 @@
     color: #ff91da;
 }
 
-/* =====================================
-   PROFILE FOOTER
-===================================== */
-
 .profile-footer {
     padding: 30px;
     text-align: center;
@@ -247,10 +201,6 @@
     letter-spacing: 1px;
     border-top: 1px solid #292032;
 }
-
-/* =====================================
-   LOADING STATE
-===================================== */
 
 .profile-loading {
     min-height: 60vh;
@@ -261,10 +211,6 @@
     color: #d49aff;
     background: #08070d;
 }
-
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
 
 @media (max-width: 600px) {
     .profile-top {

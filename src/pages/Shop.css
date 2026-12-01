@@ -1,9 +1,3 @@
-
-/* =====================================
-   STWELVE COLLECTION - SHOP PAGE
-   BLACK • WHITE • HOLOGRAPHIC PURPLE
-===================================== */
-
 :root {
     --shop-purple: #a855f7;
     --shop-cyan: #22d3ee;
@@ -23,10 +17,6 @@
     );
 }
 
-/* =====================================
-   SHOP PAGE
-===================================== */
-
 .shop-page {
     width: 100%;
     max-width: 1500px;
@@ -36,10 +26,6 @@
     color: #ffffff;
     background: #08070d;
 }
-
-/* =====================================
-   SHOP HEADER
-===================================== */
 
 .shop-heading {
     text-align: center;
@@ -70,10 +56,6 @@
     font-size: 13px;
     letter-spacing: 0.5px;
 }
-
-/* =====================================
-   SEARCH AND FILTERS
-===================================== */
 
 .shop-controls {
     display: flex;
@@ -145,10 +127,6 @@
     box-shadow: 0 4px 15px rgba(168, 85, 247, 0.25);
 }
 
-/* =====================================
-   NOTIFICATION
-===================================== */
-
 .shop-notice {
     display: flex;
     justify-content: space-between;
@@ -175,20 +153,12 @@
     color: var(--shop-pink);
 }
 
-/* =====================================
-   PRODUCT GRID
-===================================== */
-
 .shop-product-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 22px;
     row-gap: 45px;
 }
-
-/* =====================================
-   PRODUCT CARD
-===================================== */
 
 .shop-product-card {
     min-width: 0;
@@ -205,10 +175,6 @@
     border-color: #765092;
     box-shadow: 0 10px 25px rgba(139, 92, 246, 0.13);
 }
-
-/* =====================================
-   PRODUCT IMAGE
-===================================== */
 
 .shop-product-image {
     position: relative;
@@ -250,10 +216,6 @@
     color: #d49aff;
 }
 
-/* =====================================
-   PRODUCT DETAILS
-===================================== */
-
 .shop-product-details {
     padding: 17px 5px 5px;
 }
@@ -284,10 +246,6 @@
     font-size: 14px;
     font-weight: 800;
 }
-
-/* =====================================
-   SIZE AND COLOR SELECTORS
-===================================== */
 
 .shop-selection {
     display: flex;
@@ -336,10 +294,6 @@
     cursor: not-allowed;
 }
 
-/* =====================================
-   ADD TO CART
-===================================== */
-
 .shop-add-button {
     width: 100%;
     height: 46px;
@@ -368,10 +322,6 @@
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(168, 85, 247, 0.25);
 }
-
-/* =====================================
-   VARIATION STOCK INFORMATION
-===================================== */
 
 .shop-stock-info {
     min-height: 16px;
@@ -405,10 +355,6 @@
     color: #8d8199;
 }
 
-/* =====================================
-   EMPTY AND LOADING STATES
-===================================== */
-
 .shop-message {
     width: 100%;
     padding: 90px 15px;
@@ -417,10 +363,6 @@
     font-size: 14px;
     letter-spacing: 0.5px;
 }
-
-/* =====================================
-   RESPONSIVE DESIGN - TABLET
-===================================== */
 
 @media (max-width: 1100px) {
     .shop-page {
@@ -436,10 +378,6 @@
         height: 310px;
     }
 }
-
-/* =====================================
-   RESPONSIVE DESIGN - MOBILE
-===================================== */
 
 @media (max-width: 750px) {
     .shop-controls {
@@ -468,10 +406,6 @@
         font-size: 18px;
     }
 }
-
-/* =====================================
-   RESPONSIVE DESIGN - SMALL MOBILE
-===================================== */
 
 @media (max-width: 480px) {
     .shop-page {
@@ -530,10 +464,6 @@
     }
 }
 
-/* =====================================
-   STOCK INFORMATION - VISIBLE DISPLAY
-===================================== */
-
 .shop-product-card .shop-product-details .shop-stock-info {
     display: block !important;
     width: 100%;
@@ -557,7 +487,6 @@
     visibility: visible;
 }
 
-/* OUT OF STOCK */
 .shop-product-card .shop-product-details .shop-stock-unavailable {
     display: block;
     width: 100%;
@@ -574,7 +503,6 @@
     letter-spacing: 1px;
 }
 
-/* DISABLED ADD TO CART */
 .shop-add-button:disabled {
     opacity: 0.65;
     cursor: not-allowed;

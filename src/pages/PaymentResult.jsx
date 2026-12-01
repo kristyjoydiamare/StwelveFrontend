@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { CheckCircle, XCircle, Clock, AlertCircle, ShoppingBag } from "lucide-react";
 import { getMayaPaymentStatus } from "../services/api";
 
 function PaymentResult() {
@@ -17,6 +17,7 @@ function PaymentResult() {
     useEffect(() => {
         let active = true;
         let timeoutId;
+        let attempts = 0;
 
         async function checkPayment() {
             if (!orderId) {
@@ -31,61 +32,73 @@ function PaymentResult() {
                 if (!active) return;
 
                 const orderData =
-                    data.order ||
-                    data.data?.order ||
+                    data?.order ||
+                    data?.data?.order ||
+                    data?.data ||
                     data;
 
                 const paymentData =
-                    data.payment ||
-                    data.data?.payment ||
+                    data?.payment ||
+                    data?.data?.payment ||
                     {};
 
                 setOrder(orderData);
 
                 const paymentStatus = String(
-                    orderData.paymentStatus ||
-                    paymentData.status ||
-                    data.paymentStatus ||
+                    orderData?.paymentStatus ||
+                    paymentData?.status ||
+                    data?.paymentStatus ||
                     ""
                 ).toLowerCase();
 
                 const checkoutStatus = String(
-                    paymentData.checkoutStatus ||
-                    orderData.checkoutStatus ||
+                    paymentData?.checkoutStatus ||
+                    orderData?.checkoutStatus ||
                     ""
                 ).toLowerCase();
 
                 if (
-                    paymentStatus === "paid" ||
-                    checkoutStatus === "paid"
+                    ["paid", "completed", "success", "succeeded"]
+                        .includes(paymentStatus) ||
+                    ["paid", "completed", "success", "succeeded"]
+                        .includes(checkoutStatus)
                 ) {
                     setStatus("Paid");
 
-                    localStorage.removeItem("cart");
-                    window.dispatchEvent(new Event("cartUpdated"));
                     sessionStorage.removeItem("pendingMayaOrderId");
+
+                    window.dispatchEvent(
+                        new Event("cartUpdated")
+                    );
 
                     return;
                 }
 
                 if (
-                    paymentStatus === "failed" ||
-                    checkoutStatus === "failed" ||
-                    checkoutStatus === "cancelled" ||
-                    checkoutStatus === "expired"
+                    ["failed", "cancelled", "canceled", "expired"]
+                        .includes(paymentStatus) ||
+                    ["failed", "cancelled", "canceled", "expired"]
+                        .includes(checkoutStatus)
                 ) {
                     setStatus("Failed");
-                    sessionStorage.removeItem("pendingMayaOrderId");
+                    return;
+                }
+
+                attempts++;
+
+                if (attempts >= 20) {
+                    setStatus("Pending");
                     return;
                 }
 
                 setStatus("Pending");
 
-                // Check again in 3 seconds while payment is pending.
                 timeoutId = setTimeout(checkPayment, 3000);
 
             } catch (err) {
                 if (!active) return;
+
+                console.error("MAYA PAYMENT STATUS ERROR:", err);
 
                 setError(
                     err.message ||
@@ -104,8 +117,31 @@ function PaymentResult() {
         };
     }, [orderId]);
 
+    const renderStatusIcon = () => {
+        if (status === "Paid") {
+            return <CheckCircle size={65} color="#22c55e" />;
+        }
+
+        if (status === "Failed") {
+            return <XCircle size={65} color="#ef4444" />;
+        }
+
+        if (status === "Pending" || status === "Checking") {
+            return <Clock size={65} color="#a855f7" />;
+        }
+
+        return <AlertCircle size={65} color="#f59e0b" />;
+    };
+
     return (
-        <main className="checkout-page">
+        <main
+            className="checkout-page"
+            style={{
+                minHeight: "75vh",
+                background: "#08070d",
+                color: "#ffffff"
+            }}
+        >
             <div className="checkout-heading">
                 <p>STWELVE COLLECTION</p>
                 <h1>PAYMENT RESULT</h1>
@@ -114,17 +150,29 @@ function PaymentResult() {
             <section
                 style={{
                     maxWidth: "600px",
+                    minHeight: "300px",
                     margin: "40px auto",
-                    padding: "35px 25px",
+                    padding: "40px 25px",
                     textAlign: "center",
-                    background: "#fff",
-                    borderRadius: "12px"
+                    background: "#ffffff",
+                    color: "#08070d",
+                    borderRadius: "16px",
+                    boxShadow: "0 10px 40px rgba(168, 85, 247, 0.15)",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: "16px"
                 }}
             >
+                {renderStatusIcon()}
+
                 {status === "Checking" && (
                     <>
                         <h2>Checking Your Payment...</h2>
-                        <p>Please wait while we verify your Maya payment.</p>
+                        <p>
+                            Please wait while we verify your Maya payment.
+                        </p>
                     </>
                 )}
 
@@ -132,25 +180,36 @@ function PaymentResult() {
                     <>
                         <h2>Payment Is Being Verified</h2>
                         <p>
-                            Your payment is not confirmed yet.
-                            Please wait while we receive confirmation from Maya.
+                            Your payment has not been confirmed yet.
+                            We are waiting for Maya's payment confirmation.
                         </p>
-                        <p>Please do not place the order again.</p>
+                        <p>
+                            Please do not place the same order again.
+                        </p>
                     </>
                 )}
 
                 {status === "Paid" && (
                     <>
-                        <h2>Payment Successful!</h2>
-                        <p>Your Maya payment has been confirmed.</p>
+                        <h2 style={{ color: "#16a34a" }}>
+                            Payment Successful!
+                        </h2>
+
+                        <p>
+                            Your Maya payment has been confirmed.
+                        </p>
 
                         {order?.orderNumber && (
                             <p>
-                                Order Number: <strong>{order.orderNumber}</strong>
+                                Order Number:{" "}
+                                <strong>{order.orderNumber}</strong>
                             </p>
                         )}
 
-                        <Link to="/my-orders">
+                        <Link
+                            to="/my-orders"
+                            style={buttonStyle}
+                        >
                             VIEW MY ORDERS
                         </Link>
                     </>
@@ -158,15 +217,19 @@ function PaymentResult() {
 
                 {status === "Failed" && (
                     <>
-                        <h2>Payment Not Completed</h2>
+                        <h2 style={{ color: "#dc2626" }}>
+                            Payment Not Completed
+                        </h2>
+
                         <p>
-                            Your Maya payment was cancelled, expired, or failed.
-                        </p>
-                        <p>
-                            You can return to your cart and try again.
+                            Your Maya payment was cancelled, expired,
+                            or unsuccessful.
                         </p>
 
-                        <Link to="/cart">
+                        <Link
+                            to="/cart"
+                            style={buttonStyle}
+                        >
                             RETURN TO CART
                         </Link>
                     </>
@@ -176,24 +239,64 @@ function PaymentResult() {
                     <>
                         <h2>Order Reference Unavailable</h2>
                         <p>{error}</p>
-                        <Link to="/my-orders">VIEW MY ORDERS</Link>
+
+                        <Link
+                            to="/my-orders"
+                            style={buttonStyle}
+                        >
+                            VIEW MY ORDERS
+                        </Link>
                     </>
                 )}
 
                 {status === "Error" && (
                     <>
-                        <h2>Unable to Verify Payment</h2>
+                        <h2 style={{ color: "#dc2626" }}>
+                            Unable to Verify Payment
+                        </h2>
+
                         <p>{error}</p>
+
                         <p>
                             Your payment status has not been confirmed.
                             Please check your orders before trying again.
                         </p>
-                        <Link to="/my-orders">VIEW MY ORDERS</Link>
+
+                        <Link
+                            to="/my-orders"
+                            style={buttonStyle}
+                        >
+                            VIEW MY ORDERS
+                        </Link>
                     </>
                 )}
+
+                <Link
+                    to="/"
+                    style={{
+                        marginTop: "10px",
+                        color: "#873cff",
+                        textDecoration: "none",
+                        fontWeight: "600"
+                    }}
+                >
+                    BACK TO HOME
+                </Link>
             </section>
         </main>
     );
 }
+
+const buttonStyle = {
+    display: "inline-block",
+    padding: "14px 25px",
+    marginTop: "10px",
+    borderRadius: "8px",
+    background: "linear-gradient(90deg, #873cff, #bd48ef, #ed69ca)",
+    color: "#ffffff",
+    textDecoration: "none",
+    fontWeight: "700",
+    letterSpacing: "1px"
+};
 
 export default PaymentResult;

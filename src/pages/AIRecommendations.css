@@ -1,17 +1,9 @@
-
-/* =====================================
-   AI RECOMMENDATIONS
-   STWELVE COLLECTION THEME
-===================================== */
-
 .ai-recommendations-page {
     min-height: 100vh;
     background: #08070d;
     color: #ffffff;
     font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
 }
-
-/* HEADER */
 
 .ai-recommendations-header {
     min-height: 75px;
@@ -41,8 +33,6 @@
 .ai-recommendations-back:hover {
     color: #c58aff;
 }
-
-/* HERO */
 
 .ai-recommendations-hero {
     padding: 85px 20px;
@@ -81,14 +71,10 @@
     line-height: 1.8;
 }
 
-/* MAIN CONTENT */
-
 .ai-recommendations-content {
     width: min(1200px, 90%);
     margin: 65px auto;
 }
-
-/* SECTION HEADING */
 
 .ai-recommendations-heading {
     display: flex;
@@ -118,8 +104,6 @@
     font-size: 13px;
 }
 
-/* REFRESH BUTTON */
-
 .ai-recommendations-heading button {
     min-width: 130px;
     padding: 13px 18px;
@@ -148,15 +132,11 @@
     cursor: not-allowed;
 }
 
-/* RECOMMENDATION GRID */
-
 .ai-recommendations-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 25px;
 }
-
-/* PRODUCT CARD */
 
 .ai-recommendation-card {
     min-width: 0;
@@ -170,8 +150,6 @@
     border-color: #8751ae;
     box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12);
 }
-
-/* PRODUCT IMAGE */
 
 .ai-recommendation-image {
     position: relative;
@@ -217,8 +195,6 @@
     font-size: 11px;
 }
 
-/* PRODUCT INFORMATION */
-
 .ai-recommendation-info {
     padding: 18px;
 }
@@ -246,8 +222,6 @@
     color: #c58aff;
 }
 
-/* VIEW PRODUCT LINK */
-
 .ai-recommendation-info a {
     display: block;
     padding: 13px 10px;
@@ -270,8 +244,6 @@
     opacity: 0.85;
     transform: translateY(-2px);
 }
-
-/* LOADING / EMPTY / ERROR MESSAGE */
 
 .ai-recommendations-message {
     min-height: 300px;
@@ -298,8 +270,6 @@
     font-size: 13px;
     line-height: 1.7;
 }
-
-/* MESSAGE BUTTON AND LINK */
 
 .ai-recommendations-message button,
 .ai-recommendations-message a {
@@ -331,8 +301,6 @@
     color: #c58aff;
 }
 
-/* LOADING SPINNER */
-
 .ai-loader {
     width: 35px;
     height: 35px;
@@ -347,8 +315,6 @@
         transform: rotate(360deg);
     }
 }
-
-/* FOOTER */
 
 .ai-recommendations-footer {
     padding: 65px 20px;
@@ -380,8 +346,6 @@
 .ai-recommendations-footer a:hover {
     color: #ed69ca;
 }
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 950px) {
     .ai-recommendations-grid {

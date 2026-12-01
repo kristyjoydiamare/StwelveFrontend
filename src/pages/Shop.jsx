@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { getProducts, getImageUrl } from "../services/api";
 import { useCart } from "../context/CartContext";

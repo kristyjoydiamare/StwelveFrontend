@@ -1,9 +1,3 @@
-
-/* =====================================
-   STWELVE COLLECTION - ORDER SUCCESS
-   BLACK • WHITE • HOLOGRAPHIC PURPLE
-===================================== */
-
 .order-success-page {
     min-height: 75vh;
     display: flex;
@@ -25,10 +19,6 @@
     box-shadow: 0 10px 35px rgba(139, 92, 246, 0.08);
 }
 
-/* =====================================
-   SUCCESS ICON
-===================================== */
-
 .order-success-check {
     width: 65px;
     height: 65px;
@@ -44,20 +34,12 @@
     box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
 }
 
-/* =====================================
-   BRAND
-===================================== */
-
 .order-success-brand {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 3px;
     color: #c58aff;
 }
-
-/* =====================================
-   SUCCESS HEADING
-===================================== */
 
 .order-success-content h1 {
     font-family: "Oswald", sans-serif;
@@ -66,19 +48,11 @@
     color: #ffffff;
 }
 
-/* =====================================
-   SUCCESS MESSAGE
-===================================== */
-
 .order-success-content > p:not(.order-success-brand) {
     color: #b8a9c5;
     font-size: 14px;
     line-height: 1.7;
 }
-
-/* =====================================
-   ORDER NUMBER
-===================================== */
 
 .order-success-number {
     display: flex;
@@ -103,10 +77,6 @@
     color: #dfaaff;
     overflow-wrap: anywhere;
 }
-
-/* =====================================
-   CONTINUE SHOPPING BUTTON
-===================================== */
 
 .order-success-button {
     display: block;
@@ -137,10 +107,6 @@
     box-shadow: 0 5px 15px rgba(168, 85, 247, 0.2);
 }
 
-/* =====================================
-   MY ORDERS LINK
-===================================== */
-
 .order-success-link {
     display: block;
     margin-top: 20px;
@@ -152,10 +118,6 @@
 .order-success-link:hover {
     color: #ff91da;
 }
-
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
 
 @media (max-width: 550px) {
     .order-success-page {

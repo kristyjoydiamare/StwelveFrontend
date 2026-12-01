@@ -1,17 +1,9 @@
-
-/* =====================================
-   AI OUTFIT GENERATOR
-   STWELVE COLLECTION THEME
-===================================== */
-
 .ai-outfit-page {
     min-height: 100vh;
     background: #08070d;
     color: #ffffff;
     font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
 }
-
-/* HEADER */
 
 .ai-outfit-header {
     min-height: 75px;
@@ -41,8 +33,6 @@
 .ai-back-link:hover {
     color: #c58aff;
 }
-
-/* HERO */
 
 .ai-outfit-hero {
     padding: 85px 20px 75px;
@@ -84,8 +74,6 @@
     line-height: 1.8;
 }
 
-/* MAIN CONTENT */
-
 .ai-outfit-content {
     width: min(1150px, 90%);
     margin: 65px auto;
@@ -94,8 +82,6 @@
     gap: 35px;
     align-items: start;
 }
-
-/* FORM AND RESULT CARDS */
 
 .ai-outfit-form,
 .ai-outfit-result {
@@ -119,8 +105,6 @@
     color: #b8a9c5;
     font-size: 13px;
 }
-
-/* FORM FIELDS */
 
 .ai-outfit-form label {
     display: block;
@@ -155,8 +139,6 @@
     color: #ffffff;
 }
 
-/* GENERATE BUTTON */
-
 .ai-outfit-form button {
     width: 100%;
     min-height: 50px;
@@ -188,8 +170,6 @@
     cursor: not-allowed;
 }
 
-/* ERROR MESSAGE */
-
 .ai-error {
     margin-top: 20px;
     padding: 13px;
@@ -199,8 +179,6 @@
     font-size: 12px;
     line-height: 1.6;
 }
-
-/* RESULT SECTION */
 
 .ai-outfit-result {
     min-height: 480px;
@@ -242,8 +220,6 @@
     line-height: 1.7;
 }
 
-/* RESULT HEADING */
-
 .ai-result-heading {
     margin-bottom: 25px;
 }
@@ -252,8 +228,6 @@
     margin-bottom: 12px;
     color: #c58aff;
 }
-
-/* OUTFIT PRODUCTS */
 
 .ai-outfit-products {
     display: flex;
@@ -310,8 +284,6 @@
     color: #c58aff;
 }
 
-/* TOTAL PRICE */
-
 .ai-outfit-total {
     display: flex;
     align-items: center;
@@ -331,8 +303,6 @@
     font-size: 21px;
     color: #ffffff;
 }
-
-/* SHOP LINK */
 
 .ai-shop-link {
     display: block;
@@ -358,8 +328,6 @@
     transform: translateY(-2px);
     box-shadow: 0 5px 18px rgba(168, 85, 247, 0.2);
 }
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 800px) {
     .ai-outfit-content {
