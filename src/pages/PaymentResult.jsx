@@ -143,7 +143,6 @@ function PaymentResult() {
             }}
         >
             <div className="checkout-heading">
-                <p>STWELVE COLLECTION</p>
                 <h1>PAYMENT RESULT</h1>
             </div>
 
