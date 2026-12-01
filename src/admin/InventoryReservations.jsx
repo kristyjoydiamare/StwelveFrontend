@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { API_URL } from "../services/api";
 import "./InventoryReservations.css";
