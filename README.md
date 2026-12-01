@@ -1,16 +1,86 @@
-# React + Vite
+# STWELVE COLLECTION
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**WEAR YOUR OWN STORY.**
 
-Currently, two official plugins are available:
+STWELVE COLLECTION is a web-based streetwear and clothing e-commerce platform where customers can browse products, manage their shopping carts, place orders, and track their purchases. It also provides an administrative interface for managing products, orders, inventory, and store operations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Overview
 
-## React Compiler
+STWELVE COLLECTION aims to provide a convenient and user-friendly online shopping experience through a responsive web application with customer and administrator functionalities.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+### Customer Features
+- Customer registration and login
+- Browse and search clothing products
+- View product details and available variations
+- Add products to the shopping cart
+- Manage cart quantities
+- Checkout and submit orders
+- Select available payment methods
+- View order history and track order status
+- Manage customer profile
+- Receive order notifications
+- Personalized product recommendations
+- AI-powered outfit recommendations
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Administrator Features
+- Secure administrator login
+- Admin dashboard
+- Manage products and categories
+- Manage customer orders
+- Monitor inventory and stock
+- Manage payments
+- Manage coupons and discounts
+- View sales information
+- AI-assisted sales prediction
+
+### Additional Features
+- Responsive user interface
+- Progressive Web App (PWA) support
+- Offline support
+- Loading indicators
+- Reusable React components
+- Route protection for customer and administrator pages
+
+## Technologies Used
+
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- React Router DOM
+
+**Additional Technologies**
+- Progressive Web App (PWA)
+- Service Workers
+- REST API integration
+
+## Project Structure
+
+```text
+frontend/
+│
+├── public/
+│   ├── icons/
+│   └── offline.html
+│
+├── src/
+│   ├── api/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── pages/
+│   ├── utils/
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── .env.example
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
