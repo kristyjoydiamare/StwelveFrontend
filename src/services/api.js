@@ -1,4 +1,3 @@
-
 const API_URL = (
     import.meta.env.VITE_API_URL ||
     "http://localhost:5000/api/v1"
@@ -9,10 +8,7 @@ const SERVER_URL = (
     "http://localhost:5000"
 ).replace(/\/+$/, "");
 
-// ==========================================
 // REUSABLE AUTHENTICATED REQUEST
-// ==========================================
-
 async function authenticatedRequest(endpoint, options = {}) {
     const token = localStorage.getItem("token");
 
@@ -34,10 +30,7 @@ async function authenticatedRequest(endpoint, options = {}) {
     return data;
 }
 
-// ==========================================
 // REGISTER
-// ==========================================
-
 export async function registerUser(userData) {
     const response = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
@@ -56,10 +49,7 @@ export async function registerUser(userData) {
     return data;
 }
 
-// ==========================================
 // LOGIN
-// ==========================================
-
 export async function loginUser(credentials) {
     const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
@@ -81,10 +71,7 @@ export async function loginUser(credentials) {
     return data;
 }
 
-// ==========================================
 // LOGOUT
-// ==========================================
-
 export async function logoutUser() {
     try {
         await fetch(`${API_URL}/auth/logout`, {
@@ -96,10 +83,8 @@ export async function logoutUser() {
     }
 }
 
-// ==========================================
-// CUSTOMER PROFILE
-// ==========================================
 
+// CUSTOMER PROFILE
 export async function getCustomerProfile() {
     return authenticatedRequest("/auth/customer-profile");
 }
@@ -124,10 +109,8 @@ export async function changeCustomerPassword(passwordData) {
     });
 }
 
-// ==========================================
-// PRODUCTS
-// ==========================================
 
+// PRODUCTS
 export async function getProducts() {
     const response = await fetch(`${API_URL}/products`);
     const data = await response.json();
@@ -139,10 +122,6 @@ export async function getProducts() {
     return data;
 }
 
-// ==========================================
-// ORDERS
-// ==========================================
-
 // CREATE ORDER
 export async function createOrder(orderData) {
     return authenticatedRequest("/orders", {
@@ -150,11 +129,7 @@ export async function createOrder(orderData) {
         body: JSON.stringify(orderData)
     });
 }
-// ==========================================
 // COUPONS
-// ==========================================
-
-// VALIDATE COUPON
 export async function validateCoupon(couponData) {
     return authenticatedRequest("/coupons/validate", {
         method: "POST",
@@ -173,10 +148,8 @@ export async function deleteMyOrder(orderId) {
     });
 }
 
-// ==========================================
-// MAYA CHECKOUT
-// ==========================================
 
+// MAYA CHECKOUT
 // CREATE MAYA CHECKOUT SESSION
 export async function createMayaCheckout(orderData) {
     return authenticatedRequest("/maya/checkout", {
@@ -189,10 +162,6 @@ export async function createMayaCheckout(orderData) {
 export async function getMayaPaymentStatus(orderId) {
     return authenticatedRequest(`/maya/order/${orderId}/status`);
 }
-
-// ==========================================
-// CUSTOMER NOTIFICATIONS
-// ==========================================
 
 // GET CUSTOMER NOTIFICATIONS
 export async function getNotifications() {
@@ -216,10 +185,8 @@ export async function markAllNotificationsRead() {
     });
 }
 
-// ==========================================
-// IMAGE URL
-// ==========================================
 
+// IMAGE URL
 export function getImageUrl(image) {
     if (!image) return "";
 
@@ -229,9 +196,5 @@ export function getImageUrl(image) {
 
     return `${SERVER_URL}${image.startsWith("/") ? "" : "/"}${image}`;
 }
-
-// ==========================================
-// EXPORT API URLS
-// ==========================================
 
 export { API_URL, SERVER_URL };

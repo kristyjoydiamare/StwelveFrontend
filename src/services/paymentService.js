@@ -1,4 +1,3 @@
-
 const Payment = require("../models/Payment");
 
 // Create a payment record
