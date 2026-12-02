@@ -1,13 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { CheckCircle, XCircle, Clock, AlertCircle, ShoppingBag } from "lucide-react";
+import {
+    CheckCircle,
+    Clock,
+    AlertCircle,
+    ShoppingBag,
+    Package,
+    MapPin,
+    CreditCard,
+    Receipt,
+    ArrowLeft
+} from "lucide-react";
 import { getMayaPaymentStatus } from "../services/api";
 
 function PaymentResult() {
     const [searchParams] = useSearchParams();
 
-    const [status, setStatus] = useState("Checking");
+    const [status, setStatus] = useState("checking");
     const [order, setOrder] = useState(null);
+    const [payment, setPayment] = useState(null);
     const [error, setError] = useState("");
 
     const orderId =
@@ -15,287 +26,419 @@ function PaymentResult() {
         sessionStorage.getItem("pendingMayaOrderId");
 
     useEffect(() => {
-        let active = true;
+        if (!orderId) {
+            setStatus("error");
+            setError("Order ID is missing. Please check your order history.");
+            return;
+        }
+
+        let cancelled = false;
         let timeoutId;
-        let attempts = 0;
 
-        async function checkPayment() {
-            if (!orderId) {
-                setStatus("Unavailable");
-                setError("We could not find your order reference.");
-                return;
-            }
-
+        const checkPayment = async () => {
             try {
-                const data = await getMayaPaymentStatus(orderId);
+                const response = await getMayaPaymentStatus(orderId);
 
-                if (!active) return;
+                if (cancelled) return;
 
+                const result = response?.data || response;
                 const orderData =
-                    data?.order ||
-                    data?.data?.order ||
-                    data?.data ||
-                    data;
+                    result?.order ||
+                    result?.data?.order ||
+                    result?.data ||
+                    null;
 
                 const paymentData =
-                    data?.payment ||
-                    data?.data?.payment ||
+                    result?.payment ||
+                    result?.data?.payment ||
                     {};
 
+                if (!orderData) {
+                    throw new Error("Order details could not be retrieved.");
+                }
+
                 setOrder(orderData);
+                setPayment(paymentData);
 
                 const paymentStatus = String(
-                    orderData?.paymentStatus ||
-                    paymentData?.status ||
-                    data?.paymentStatus ||
+                    paymentData.status ||
+                    orderData.paymentStatus ||
+                    paymentData.checkoutStatus ||
                     ""
                 ).toLowerCase();
 
-                const checkoutStatus = String(
-                    paymentData?.checkoutStatus ||
-                    orderData?.checkoutStatus ||
-                    ""
-                ).toLowerCase();
+                const isPaid = [
+                    "paid",
+                    "completed",
+                    "success",
+                    "successful",
+                    "succeeded"
+                ].includes(paymentStatus);
 
-                if (
-                    ["paid", "completed", "success", "succeeded"]
-                        .includes(paymentStatus) ||
-                    ["paid", "completed", "success", "succeeded"]
-                        .includes(checkoutStatus)
-                ) {
-                    setStatus("Paid");
+                const isFailed = [
+                    "failed",
+                    "cancelled",
+                    "canceled",
+                    "expired",
+                    "declined"
+                ].includes(paymentStatus);
 
+                if (isPaid) {
+                    setStatus("paid");
                     sessionStorage.removeItem("pendingMayaOrderId");
-
-                    window.dispatchEvent(
-                        new Event("cartUpdated")
-                    );
-
                     return;
                 }
 
-                if (
-                    ["failed", "cancelled", "canceled", "expired"]
-                        .includes(paymentStatus) ||
-                    ["failed", "cancelled", "canceled", "expired"]
-                        .includes(checkoutStatus)
-                ) {
-                    setStatus("Failed");
+                if (isFailed) {
+                    setStatus("failed");
                     return;
                 }
 
-                attempts++;
+                setStatus("pending");
 
-                if (attempts >= 20) {
-                    setStatus("Pending");
-                    return;
-                }
-
-                setStatus("Pending");
-
+                // Check again while Maya payment is still pending.
                 timeoutId = setTimeout(checkPayment, 3000);
 
             } catch (err) {
-                if (!active) return;
-
-                console.error("MAYA PAYMENT STATUS ERROR:", err);
+                if (cancelled) return;
 
                 setError(
+                    err.response?.data?.message ||
                     err.message ||
-                    "Unable to check your payment status."
+                    "Unable to verify your Maya payment."
                 );
 
-                setStatus("Error");
+                setStatus("error");
             }
-        }
+        };
 
         checkPayment();
 
         return () => {
-            active = false;
+            cancelled = true;
             clearTimeout(timeoutId);
         };
     }, [orderId]);
 
-    const renderStatusIcon = () => {
-        if (status === "Paid") {
-            return <CheckCircle size={65} color="#22c55e" />;
-        }
+    const formatPrice = (amount) =>
+        `₱${Number(amount || 0).toLocaleString("en-PH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })}`;
 
-        if (status === "Failed") {
-            return <XCircle size={65} color="#ef4444" />;
-        }
+    const formatDate = (date) => {
+        if (!date) return "Not available";
 
-        if (status === "Pending" || status === "Checking") {
-            return <Clock size={65} color="#a855f7" />;
-        }
-
-        return <AlertCircle size={65} color="#f59e0b" />;
+        return new Date(date).toLocaleString("en-PH", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
     };
 
+    const getProductName = (item) =>
+        item.product?.name ||
+        item.productName ||
+        item.name ||
+        "Product";
+
+    const getItemPrice = (item) =>
+        item.price || item.unitPrice || 0;
+
+    const getItemImage = (item) =>
+        item.product?.image ||
+        item.product?.images?.[0]?.url ||
+        item.image ||
+        "";
+
     return (
-        <main
-            className="checkout-page"
-            style={{
-                minHeight: "75vh",
-                background: "#08070d",
-                color: "#ffffff"
-            }}
-        >
-            <div className="checkout-heading">
-                <h1>PAYMENT RESULT</h1>
-            </div>
+        <div className="min-h-screen bg-[#08070d] text-white px-4 py-10">
 
-            <section
-                style={{
-                    maxWidth: "600px",
-                    minHeight: "300px",
-                    margin: "40px auto",
-                    padding: "40px 25px",
-                    textAlign: "center",
-                    background: "#ffffff",
-                    color: "#08070d",
-                    borderRadius: "16px",
-                    boxShadow: "0 10px 40px rgba(168, 85, 247, 0.15)",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: "16px"
-                }}
-            >
-                {renderStatusIcon()}
+            <div className="max-w-3xl mx-auto">
 
-                {status === "Checking" && (
-                    <>
-                        <h2>Checking Your Payment...</h2>
-                        <p>
-                            Please wait while we verify your Maya payment.
+                {status === "checking" && (
+                    <div className="text-center py-20">
+                        <Clock className="w-14 h-14 text-purple-400 mx-auto mb-5 animate-pulse" />
+                        <h1 className="text-2xl font-bold">
+                            VERIFYING PAYMENT
+                        </h1>
+                        <p className="text-gray-400 mt-2">
+                            Please wait while we confirm your Maya payment.
                         </p>
-                    </>
+                    </div>
                 )}
 
-                {status === "Pending" && (
-                    <>
-                        <h2>Payment Is Being Verified</h2>
-                        <p>
-                            Your payment has not been confirmed yet.
-                            We are waiting for Maya's payment confirmation.
+                {status === "pending" && (
+                    <div className="text-center py-12">
+                        <Clock className="w-14 h-14 text-yellow-400 mx-auto mb-5" />
+                        <h1 className="text-2xl font-bold">
+                            PAYMENT PROCESSING
+                        </h1>
+                        <p className="text-gray-400 mt-2">
+                            Your payment is not yet confirmed. We are checking
+                            its status.
                         </p>
-                        <p>
-                            Please do not place the same order again.
-                        </p>
-                    </>
+                    </div>
                 )}
 
-                {status === "Paid" && (
-                    <>
-                        <h2 style={{ color: "#16a34a" }}>
-                            Payment Successful!
-                        </h2>
-
-                        <p>
-                            Your Maya payment has been confirmed.
+                {status === "error" && (
+                    <div className="text-center py-16">
+                        <AlertCircle className="w-14 h-14 text-red-400 mx-auto mb-5" />
+                        <h1 className="text-2xl font-bold">
+                            UNABLE TO VERIFY PAYMENT
+                        </h1>
+                        <p className="text-gray-400 mt-3">
+                            {error}
                         </p>
 
-                        {order?.orderNumber && (
-                            <p>
-                                Order Number:{" "}
-                                <strong>{order.orderNumber}</strong>
+                        <Link
+                            to="/my-orders"
+                            className="inline-block mt-6 bg-purple-600 px-6 py-3 rounded-xl font-semibold"
+                        >
+                            View My Orders
+                        </Link>
+                    </div>
+                )}
+
+                {status === "failed" && (
+                    <div className="text-center py-16">
+                        <AlertCircle className="w-14 h-14 text-red-400 mx-auto mb-5" />
+                        <h1 className="text-2xl font-bold">
+                            PAYMENT FAILED
+                        </h1>
+                        <p className="text-gray-400 mt-3">
+                            Your Maya payment was not completed.
+                        </p>
+
+                        <Link
+                            to="/my-orders"
+                            className="inline-block mt-6 bg-purple-600 px-6 py-3 rounded-xl font-semibold"
+                        >
+                            View My Orders
+                        </Link>
+                    </div>
+                )}
+
+                {status === "paid" && order && (
+                    <>
+                        <div className="text-center mb-8">
+                            <CheckCircle className="w-20 h-20 text-green-400 mx-auto mb-4" />
+
+                            <h1 className="text-3xl font-bold text-green-400">
+                                PAYMENT SUCCESSFUL!
+                            </h1>
+
+                            <p className="text-gray-400 mt-2">
+                                Your Maya payment has been confirmed.
                             </p>
-                        )}
 
-                        <Link
-                            to="/my-orders"
-                            style={buttonStyle}
-                        >
-                            VIEW MY ORDERS
-                        </Link>
+                            <div className="inline-flex items-center gap-2 mt-5 bg-green-500/10 border border-green-500/30 text-green-400 px-5 py-2 rounded-full">
+                                <CheckCircle size={17} />
+                                <span className="font-bold">PAID</span>
+                            </div>
+                        </div>
+
+                        <div className="bg-[#151020] border border-purple-500/20 rounded-2xl p-5 mb-5">
+
+                            <div className="flex justify-between items-center mb-4">
+                                <h2 className="font-bold text-lg flex items-center gap-2">
+                                    <Receipt size={20} />
+                                    Order Details
+                                </h2>
+
+                                <span className="text-green-400 text-sm font-bold">
+                                    PAID
+                                </span>
+                            </div>
+
+                            <div className="space-y-3 text-sm">
+                                <div className="flex justify-between gap-3">
+                                    <span className="text-gray-400">
+                                        Order Number
+                                    </span>
+                                    <span className="font-semibold text-right">
+                                        {order.orderNumber || order.id || order._id}
+                                    </span>
+                                </div>
+
+                                <div className="flex justify-between">
+                                    <span className="text-gray-400">
+                                        Order Status
+                                    </span>
+                                    <span>{order.orderStatus || "Confirmed"}</span>
+                                </div>
+
+                                <div className="flex justify-between">
+                                    <span className="text-gray-400">
+                                        Payment Method
+                                    </span>
+                                    <span>Maya</span>
+                                </div>
+
+                                <div className="flex justify-between">
+                                    <span className="text-gray-400">
+                                        Payment Date
+                                    </span>
+                                    <span className="text-right">
+                                        {formatDate(
+                                            payment.paymentDate || order.createdAt
+                                        )}
+                                    </span>
+                                </div>
+
+                                <div className="flex justify-between gap-3">
+                                    <span className="text-gray-400">
+                                        Maya Reference
+                                    </span>
+                                    <span className="text-right break-all">
+                                        {payment.requestReferenceNumber ||
+                                            payment.providerTransactionId ||
+                                            payment.checkoutId ||
+                                            "Not available"}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="bg-[#151020] border border-purple-500/20 rounded-2xl p-5 mb-5">
+
+                            <h2 className="font-bold text-lg flex items-center gap-2 mb-4">
+                                <Package size={20} />
+                                Purchased Items
+                            </h2>
+
+                            <div className="space-y-4">
+                                {order.items?.map((item, index) => (
+                                    <div
+                                        key={item._id || index}
+                                        className="flex gap-4 border-b border-white/10 pb-4"
+                                    >
+                                        {getItemImage(item) && (
+                                            <img
+                                                src={getItemImage(item)}
+                                                alt={getProductName(item)}
+                                                className="w-20 h-20 object-cover rounded-lg bg-white/5"
+                                            />
+                                        )}
+
+                                        <div className="flex-1">
+                                            <h3 className="font-semibold">
+                                                {getProductName(item)}
+                                            </h3>
+
+                                            <p className="text-sm text-gray-400 mt-1">
+                                                Quantity: {item.quantity || 1}
+                                            </p>
+
+                                            <p className="text-sm text-gray-400">
+                                                Size: {item.size || item.variation?.size || "N/A"}
+                                            </p>
+
+                                            <p className="text-sm text-gray-400">
+                                                Color: {item.color || item.variation?.color || "N/A"}
+                                            </p>
+                                        </div>
+
+                                        <p className="font-semibold text-purple-300">
+                                            {formatPrice(
+                                                getItemPrice(item) * (item.quantity || 1)
+                                            )}
+                                        </p>
+                                    </div>
+                                ))}
+
+                                {!order.items?.length && (
+                                    <p className="text-gray-400 text-sm">
+                                        Order items are not available in this response.
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+
+                        <div className="bg-[#151020] border border-purple-500/20 rounded-2xl p-5 mb-5">
+                            <h2 className="font-bold text-lg flex items-center gap-2 mb-4">
+                                <MapPin size={20} />
+                                Shipping Address
+                            </h2>
+
+                            <p className="font-semibold">
+                                {order.shippingAddress?.fullName || "Customer"}
+                            </p>
+
+                            <p className="text-gray-400 text-sm mt-1">
+                                {order.shippingAddress?.phone}
+                            </p>
+
+                            <p className="text-gray-400 text-sm mt-1">
+                                {order.shippingAddress?.address}
+                            </p>
+
+                            <p className="text-gray-400 text-sm">
+                                {order.shippingAddress?.city}{" "}
+                                {order.shippingAddress?.postalCode}
+                            </p>
+                        </div>
+
+                        <div className="bg-[#151020] border border-purple-500/20 rounded-2xl p-5 mb-6">
+                            <h2 className="font-bold text-lg flex items-center gap-2 mb-4">
+                                <CreditCard size={20} />
+                                Payment Summary
+                            </h2>
+
+                            <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                    <span className="text-gray-400">
+                                        Subtotal
+                                    </span>
+                                    <span>
+                                        {formatPrice(order.subtotalAmount)}
+                                    </span>
+                                </div>
+
+                                {Number(order.discountAmount) > 0 && (
+                                    <div className="flex justify-between text-green-400">
+                                        <span>Discount</span>
+                                        <span>
+                                            -{formatPrice(order.discountAmount)}
+                                        </span>
+                                    </div>
+                                )}
+
+                                <div className="border-t border-white/10 pt-3 flex justify-between">
+                                    <span className="font-bold text-lg">
+                                        Total Paid
+                                    </span>
+                                    <span className="font-bold text-xl text-green-400">
+                                        {formatPrice(
+                                            payment.amount ?? order.totalAmount
+                                        )}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row gap-3">
+                            <Link
+                                to="/my-orders"
+                                className="flex-1 flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 rounded-xl py-3 font-semibold"
+                            >
+                                <ShoppingBag size={18} />
+                                View My Orders
+                            </Link>
+
+                            <Link
+                                to="/shop"
+                                className="flex-1 flex items-center justify-center gap-2 border border-purple-500/40 hover:bg-purple-500/10 rounded-xl py-3 font-semibold"
+                            >
+                                <ArrowLeft size={18} />
+                                Continue Shopping
+                            </Link>
+                        </div>
                     </>
                 )}
 
-                {status === "Failed" && (
-                    <>
-                        <h2 style={{ color: "#dc2626" }}>
-                            Payment Not Completed
-                        </h2>
-
-                        <p>
-                            Your Maya payment was cancelled, expired,
-                            or unsuccessful.
-                        </p>
-
-                        <Link
-                            to="/cart"
-                            style={buttonStyle}
-                        >
-                            RETURN TO CART
-                        </Link>
-                    </>
-                )}
-
-                {status === "Unavailable" && (
-                    <>
-                        <h2>Order Reference Unavailable</h2>
-                        <p>{error}</p>
-
-                        <Link
-                            to="/my-orders"
-                            style={buttonStyle}
-                        >
-                            VIEW MY ORDERS
-                        </Link>
-                    </>
-                )}
-
-                {status === "Error" && (
-                    <>
-                        <h2 style={{ color: "#dc2626" }}>
-                            Unable to Verify Payment
-                        </h2>
-
-                        <p>{error}</p>
-
-                        <p>
-                            Your payment status has not been confirmed.
-                            Please check your orders before trying again.
-                        </p>
-
-                        <Link
-                            to="/my-orders"
-                            style={buttonStyle}
-                        >
-                            VIEW MY ORDERS
-                        </Link>
-                    </>
-                )}
-
-                <Link
-                    to="/"
-                    style={{
-                        marginTop: "10px",
-                        color: "#873cff",
-                        textDecoration: "none",
-                        fontWeight: "600"
-                    }}
-                >
-                    BACK TO HOME
-                </Link>
-            </section>
-        </main>
+            </div>
+        </div>
     );
 }
-
-const buttonStyle = {
-    display: "inline-block",
-    padding: "14px 25px",
-    marginTop: "10px",
-    borderRadius: "8px",
-    background: "linear-gradient(90deg, #873cff, #bd48ef, #ed69ca)",
-    color: "#ffffff",
-    textDecoration: "none",
-    fontWeight: "700",
-    letterSpacing: "1px"
-};
 
 export default PaymentResult;
