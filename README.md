@@ -1,5 +1,11 @@
 # STWELVE COLLECTION
 
+
+   https://stwelvefrontend.onrender.com
+   https://github.com/kristyjoydiamare/StwelveFrontend
+   https://github.com/kristyjoydiamare/stwelve-backend    
+
+
 **WEAR YOUR OWN STORY.**
 
 STWELVE COLLECTION is a web-based streetwear and clothing e-commerce platform where customers can browse products, manage their shopping carts, place orders, and track their purchases. It also provides an administrative interface for managing products, orders, inventory, and store operations.
