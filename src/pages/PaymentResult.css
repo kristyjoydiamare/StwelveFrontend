@@ -1,0 +1,479 @@
+.payment-result-page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 45px 20px 30px;
+    background: #08070d;
+    color: #f5f1ff;
+    font-family: "DM Sans", sans-serif;
+}
+
+.payment-result-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.13;
+    pointer-events: none;
+}
+
+.glow-purple {
+    background: #a855f7;
+    top: -150px;
+    left: -180px;
+}
+
+.glow-cyan {
+    background: #22d3ee;
+    right: -180px;
+    top: 350px;
+}
+
+.payment-result-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.payment-brand {
+    display: block;
+    text-align: center;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: "Oswald", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.payment-brand span {
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: #b68aff;
+    margin-top: 4px;
+}
+
+.payment-status-card {
+    text-align: center;
+    padding: 38px 25px;
+    background: linear-gradient(145deg, #151020, #100d18);
+    border: 1px solid #30213f;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.payment-status-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(168, 85, 247, 0.12);
+}
+
+.payment-status-card.success .payment-status-icon {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+}
+
+.payment-status-card.failed .payment-status-icon {
+    color: #fb7185;
+    background: rgba(251, 113, 133, 0.12);
+}
+
+.payment-status-card.pending .payment-status-icon {
+    color: #22d3ee;
+    background: rgba(34, 211, 238, 0.1);
+}
+
+.payment-status-label,
+.receipt-overline {
+    color: #b78aff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.payment-status-card.success .payment-status-label {
+    color: #4ade80;
+}
+
+.payment-status-card.failed .payment-status-label {
+    color: #fb7185;
+}
+
+.payment-status-card h1 {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(28px, 6vw, 42px);
+    margin: 12px 0;
+    letter-spacing: 1px;
+}
+
+.payment-status-card p {
+    max-width: 470px;
+    margin: 0 auto;
+    color: #aaa2b9;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.payment-loading-bar {
+    width: 180px;
+    height: 4px;
+    background: #30213f;
+    margin: 25px auto 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.payment-loading-bar span {
+    display: block;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, #873cff, #22d3ee);
+    border-radius: inherit;
+    animation: paymentLoading 1.5s ease-in-out infinite;
+}
+
+@keyframes paymentLoading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(230%); }
+}
+
+.spin {
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.payment-receipt {
+    background: #100d18;
+    border: 1px solid #30213f;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.receipt-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #b78aff;
+    margin-bottom: 25px;
+}
+
+.receipt-heading h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 25px;
+    margin: 7px 0 0;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.receipt-order-number {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    background: #181321;
+    border: 1px solid #332445;
+    border-radius: 10px;
+    margin-bottom: 27px;
+}
+
+.receipt-order-number span {
+    color: #968ba7;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.receipt-order-number strong {
+    color: #22d3ee;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.receipt-section {
+    padding: 23px 0;
+    border-bottom: 1px solid #30213f;
+}
+
+.receipt-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin: 0 0 19px;
+    color: #d9c5ff;
+}
+
+.receipt-section h3 svg {
+    color: #b78aff;
+}
+
+.receipt-products {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.receipt-product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.receipt-product-image {
+    width: 68px;
+    height: 78px;
+    flex-shrink: 0;
+    background: #211a2b;
+    border: 1px solid #392849;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a855f7;
+    overflow: hidden;
+}
+
+.receipt-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.receipt-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.receipt-product-info strong {
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.receipt-product-info span {
+    font-size: 11px;
+    color: #a79caf;
+}
+
+.receipt-product-price {
+    font-size: 13px;
+    color: #22d3ee;
+    white-space: nowrap;
+}
+
+.receipt-shipping {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #a99fb5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.receipt-shipping strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.receipt-info-row,
+.receipt-total > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 14px;
+    font-size: 12px;
+}
+
+.receipt-info-row span,
+.receipt-total span {
+    color: #a79caf;
+}
+
+.receipt-info-row strong,
+.receipt-total strong {
+    color: #f4efff;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.paid-text {
+    color: #4ade80 !important;
+}
+
+.pending-text {
+    color: #fbbf24 !important;
+}
+
+.receipt-reference {
+    max-width: 65%;
+    font-size: 11px;
+}
+
+.receipt-total {
+    padding-top: 22px;
+}
+
+.receipt-total .discount-text {
+    color: #4ade80;
+}
+
+.receipt-total .receipt-grand-total {
+    border-top: 1px solid #392849;
+    padding-top: 19px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    align-items: center;
+}
+
+.receipt-grand-total span {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.receipt-grand-total strong {
+    font-family: "Oswald", sans-serif;
+    font-size: 25px;
+    color: #22d3ee;
+}
+
+.receipt-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px;
+    margin-top: 22px;
+    border-radius: 9px;
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.payment-result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-primary-button,
+.payment-secondary-button {
+    min-height: 49px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.payment-primary-button {
+    color: #ffffff;
+    background: linear-gradient(100deg, #873cff, #bd48ef, #ed69ca);
+}
+
+.payment-primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.25);
+}
+
+.payment-secondary-button {
+    color: #d9c5ff;
+    background: #181321;
+    border: 1px solid #392849;
+}
+
+.payment-secondary-button:hover {
+    border-color: #a855f7;
+    background: #21182e;
+}
+
+.payment-result-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #a99fb5;
+    font-size: 11px;
+    text-align: center;
+}
+
+.payment-error-message {
+    color: #fb7185;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.payment-footer {
+    text-align: center;
+    color: #62596d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 38px;
+}
+
+@media (max-width: 600px) {
+    .payment-result-page {
+        padding: 30px 14px 25px;
+    }
+
+    .payment-status-card {
+        padding: 30px 17px;
+    }
+
+    .payment-receipt {
+        padding: 20px 16px;
+    }
+
+    .receipt-order-number {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .receipt-product {
+        gap: 10px;
+    }
+
+    .receipt-product-image {
+        width: 57px;
+        height: 68px;
+    }
+
+    .receipt-product-info strong {
+        font-size: 12px;
+    }
+
+    .receipt-product-price {
+        font-size: 11px;
+    }
+
+    .receipt-info-row,
+    .receipt-total > div {
+        font-size: 11px;
+    }
+}
